@@ -1,18 +1,13 @@
 package com.incidea.incideabackend.user;
 
-import static org.assertj.core.api.Assertions.assertThat;
-import static org.mockito.Mockito.when;
-import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.get;
-import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.post;
-import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.jsonPath;
-import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.status;
-
 import java.time.Instant;
 import java.util.Map;
 import java.util.UUID;
 
+import static org.assertj.core.api.Assertions.assertThat;
 import org.junit.jupiter.api.AfterEach;
 import org.junit.jupiter.api.Test;
+import static org.mockito.Mockito.when;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.context.SpringBootTest;
 import org.springframework.boot.webmvc.test.autoconfigure.AutoConfigureMockMvc;
@@ -23,6 +18,10 @@ import org.springframework.test.context.DynamicPropertyRegistry;
 import org.springframework.test.context.DynamicPropertySource;
 import org.springframework.test.context.bean.override.mockito.MockitoBean;
 import org.springframework.test.web.servlet.MockMvc;
+import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.get;
+import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.post;
+import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.jsonPath;
+import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.status;
 
 import com.incidea.incideabackend.organization.OrganizationRepository;
 
@@ -39,7 +38,6 @@ class UserOnboardingIntegrationTest {
                 () -> System.getenv().getOrDefault("SPRING_DATASOURCE_USERNAME", "postgres"));
         registry.add("spring.datasource.password",
                 () -> System.getenv().getOrDefault("SPRING_DATASOURCE_PASSWORD", "postgres"));
-        registry.add("spring.flyway.enabled", () -> "false");
         registry.add("spring.jpa.hibernate.ddl-auto", () -> "none");
         registry.add("app.cors.allowed-origins", () -> "http://localhost:3000");
     }
@@ -94,9 +92,9 @@ class UserOnboardingIntegrationTest {
         String body = "{\"userName\":\"Alice\",\"organizationName\":\"Acme\"}";
 
         mockMvc.perform(post("/api/v1/users/onboarding")
-                        .header("Authorization", "Bearer token-" + userId)
-                        .contentType(MediaType.APPLICATION_JSON)
-                        .content(body))
+                .header("Authorization", "Bearer token-" + userId)
+                .contentType(MediaType.APPLICATION_JSON)
+                .content(body))
                 .andExpect(status().isOk())
                 .andExpect(jsonPath("$.id").value(userId.toString()))
                 .andExpect(jsonPath("$.name").value("Alice"))
@@ -114,7 +112,7 @@ class UserOnboardingIntegrationTest {
         assertThat(organizationRepository.findById(createdOrgId)).isPresent();
 
         mockMvc.perform(get("/api/v1/users/me")
-                        .header("Authorization", "Bearer token-" + userId))
+                .header("Authorization", "Bearer token-" + userId))
                 .andExpect(status().isOk())
                 .andExpect(jsonPath("$.id").value(userId.toString()));
     }
@@ -128,18 +126,18 @@ class UserOnboardingIntegrationTest {
         String body = "{\"userName\":\"Bob\",\"organizationName\":\"Org\"}";
 
         mockMvc.perform(post("/api/v1/users/onboarding")
-                        .header("Authorization", "Bearer token-" + userId)
-                        .contentType(MediaType.APPLICATION_JSON)
-                        .content(body))
+                .header("Authorization", "Bearer token-" + userId)
+                .contentType(MediaType.APPLICATION_JSON)
+                .content(body))
                 .andExpect(status().isOk());
 
         createdUserId = userId;
         createdOrgId = userRepository.findById(userId).orElseThrow().getOrganizationId();
 
         mockMvc.perform(post("/api/v1/users/onboarding")
-                        .header("Authorization", "Bearer token-" + userId)
-                        .contentType(MediaType.APPLICATION_JSON)
-                        .content(body))
+                .header("Authorization", "Bearer token-" + userId)
+                .contentType(MediaType.APPLICATION_JSON)
+                .content(body))
                 .andExpect(status().isConflict());
     }
 
@@ -151,9 +149,9 @@ class UserOnboardingIntegrationTest {
         String body = "{\"userName\":\"\",\"organizationName\":\"Org\"}";
 
         mockMvc.perform(post("/api/v1/users/onboarding")
-                        .header("Authorization", "Bearer token-" + userId)
-                        .contentType(MediaType.APPLICATION_JSON)
-                        .content(body))
+                .header("Authorization", "Bearer token-" + userId)
+                .contentType(MediaType.APPLICATION_JSON)
+                .content(body))
                 .andExpect(status().isBadRequest());
     }
 
@@ -162,8 +160,8 @@ class UserOnboardingIntegrationTest {
         String body = "{\"userName\":\"Alice\",\"organizationName\":\"Acme\"}";
 
         mockMvc.perform(post("/api/v1/users/onboarding")
-                        .contentType(MediaType.APPLICATION_JSON)
-                        .content(body))
+                .contentType(MediaType.APPLICATION_JSON)
+                .content(body))
                 .andExpect(status().isUnauthorized());
     }
 }

@@ -1,10 +1,9 @@
 package com.incidea.incideabackend.user;
 
-import static org.assertj.core.api.Assertions.assertThat;
-import static org.assertj.core.api.Assertions.assertThatThrownBy;
-
 import java.util.UUID;
 
+import static org.assertj.core.api.Assertions.assertThat;
+import static org.assertj.core.api.Assertions.assertThatThrownBy;
 import org.junit.jupiter.api.AfterEach;
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -29,7 +28,6 @@ class UserOrganizationConstraintIntegrationTest {
                 () -> System.getenv().getOrDefault("SPRING_DATASOURCE_USERNAME", "postgres"));
         registry.add("spring.datasource.password",
                 () -> System.getenv().getOrDefault("SPRING_DATASOURCE_PASSWORD", "postgres"));
-        registry.add("spring.flyway.enabled", () -> "false");
         registry.add("spring.jpa.hibernate.ddl-auto", () -> "none");
         registry.add("app.cors.allowed-origins", () -> "http://localhost:3000");
     }
