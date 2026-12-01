@@ -122,8 +122,8 @@ SaaS para empresas de mantenimiento: gestión de incidencias, equipos técnicos 
 
 **Base de datos**
 - [ ] `clients` (organization_id, name)
-- [ ] `sites` (client_id, name, address)
-- [ ] `user_sites` (PK compuesta `user_id` + `site_id`)
+- [X] `sites` (client_id, name, address)
+- [X] `user_sites` (PK compuesta `user_id` + `site_id`)
 - [ ] `invitations` (organization_id, email, role, código guardado como *hash*, caducidad, fecha de uso, quién la creó)
 
 **Backend**
