@@ -38,15 +38,21 @@ function CallbackComponent() {
 
       const errorCode = searchParams.get('error') ?? hashParams.get('error')
       const errorDescription =
-        searchParams.get('error_description') ?? hashParams.get('error_description')
+        searchParams.get('error_description') ??
+        hashParams.get('error_description')
       if (errorCode || errorDescription) {
-        setError(errorDescription ?? errorCode ?? 'No se pudo completar la autenticación.')
+        setError(
+          errorDescription ??
+            errorCode ??
+            'No se pudo completar la autenticación.',
+        )
         return
       }
 
       const code = searchParams.get('code')
       if (code) {
-        const { error: exchangeError } = await supabase.auth.exchangeCodeForSession(code)
+        const { error: exchangeError } =
+          await supabase.auth.exchangeCodeForSession(code)
         if (exchangeError) {
           setError(exchangeError.message)
           return
@@ -64,7 +70,9 @@ function CallbackComponent() {
       }
 
       if (!session) {
-        setError('No se pudo iniciar sesión. Vuelve a intentarlo desde el inicio de sesión.')
+        setError(
+          'No se pudo iniciar sesión. Vuelve a intentarlo desde el inicio de sesión.',
+        )
         return
       }
 
@@ -80,7 +88,11 @@ function CallbackComponent() {
           await navigate({ to: '/auth/onboarding', replace: true })
           return
         }
-        await navigate({ to: '/auth/login', search: { redirect: redirectTo }, replace: true })
+        await navigate({
+          to: '/auth/login',
+          search: { redirect: redirectTo },
+          replace: true,
+        })
       } catch {
         setError('No se pudo conectar con el servidor. Inténtalo de nuevo.')
       }
@@ -93,7 +105,9 @@ function CallbackComponent() {
     return (
       <div className="min-h-screen flex items-center justify-center">
         <div className="max-w-md w-full space-y-4 p-6 border rounded-lg">
-          <h1 className="text-2xl font-bold text-center">No se pudo completar el acceso</h1>
+          <h1 className="text-2xl font-bold text-center">
+            No se pudo completar el acceso
+          </h1>
           <div className="bg-red-100 border border-red-400 text-red-700 px-4 py-3 rounded">
             {error}
           </div>

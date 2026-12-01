@@ -57,12 +57,16 @@ describe('verifySession', () => {
   it('devuelve unauthenticated cuando no hay sesión', async () => {
     getSessionMock.mockResolvedValue({ data: { session: null } })
 
-    await expect(verifySession()).resolves.toEqual({ status: 'unauthenticated' })
+    await expect(verifySession()).resolves.toEqual({
+      status: 'unauthenticated',
+    })
     expect(apiGetMock).not.toHaveBeenCalled()
   })
 
   it('devuelve ready con el perfil cuando /me responde 200', async () => {
-    getSessionMock.mockResolvedValue({ data: { session: { user: { id: 'user-1' } } } })
+    getSessionMock.mockResolvedValue({
+      data: { session: { user: { id: 'user-1' } } },
+    })
     apiGetMock.mockResolvedValue(profile)
 
     await expect(verifySession()).resolves.toEqual({ status: 'ready', profile })
@@ -70,18 +74,26 @@ describe('verifySession', () => {
   })
 
   it('devuelve needs-onboarding cuando /me responde 404', async () => {
-    getSessionMock.mockResolvedValue({ data: { session: { user: { id: 'user-2' } } } })
+    getSessionMock.mockResolvedValue({
+      data: { session: { user: { id: 'user-2' } } },
+    })
     apiGetMock.mockRejectedValue(new ApiError(404, 'Not found'))
 
-    await expect(verifySession()).resolves.toEqual({ status: 'needs-onboarding' })
+    await expect(verifySession()).resolves.toEqual({
+      status: 'needs-onboarding',
+    })
   })
 
   it('devuelve unauthenticated y cierra sesión cuando /me responde 401', async () => {
-    getSessionMock.mockResolvedValue({ data: { session: { user: { id: 'user-3' } } } })
+    getSessionMock.mockResolvedValue({
+      data: { session: { user: { id: 'user-3' } } },
+    })
     apiGetMock.mockRejectedValue(new ApiError(401, 'Unauthorized'))
     signOutMock.mockResolvedValue({ error: null })
 
-    await expect(verifySession()).resolves.toEqual({ status: 'unauthenticated' })
+    await expect(verifySession()).resolves.toEqual({
+      status: 'unauthenticated',
+    })
     expect(signOutMock).toHaveBeenCalled()
   })
 })

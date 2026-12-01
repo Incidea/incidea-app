@@ -7,17 +7,19 @@ export const Route = createFileRoute('/auth/onboarding')({
   beforeLoad: async () => {
     clearProfile()
     verifySession()
-  }
+  },
 })
 
 function RouteComponent() {
-  return <main>
-    <section>
-      <p>Unete a una organización</p>
-    </section>
-    <section>
-      <p>Crea tu organización</p>
-      <OnBoardingForm />
-    </section>
-  </main>
+  return (
+    <main>
+      <section>
+        <p>Unete a una organización</p>
+      </section>
+      <section>
+        <p>Crea tu organización</p>
+        <OnBoardingForm />
+      </section>
+    </main>
+  )
 }

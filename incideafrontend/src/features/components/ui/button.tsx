@@ -1,20 +1,20 @@
-import type { ButtonHTMLAttributes } from "react"
+import type { ButtonHTMLAttributes } from 'react'
 
 type Props = {
-    isSubmitting?: boolean
-    submittingText?: string
+  isSubmitting?: boolean
+  submittingText?: string
 } & ButtonHTMLAttributes<HTMLButtonElement>
 
 export const Button = ({
-    isSubmitting = false,
-    submittingText = "Enviando...",
-    disabled,
-    children,
-    ...props
+  isSubmitting = false,
+  submittingText = 'Enviando...',
+  disabled,
+  children,
+  ...props
 }: Props) => {
-    return (
-        <button disabled={disabled || isSubmitting} {...props}>
-            {isSubmitting ? submittingText : children}
-        </button>
-    )
+  return (
+    <button disabled={disabled || isSubmitting} {...props}>
+      {isSubmitting ? submittingText : children}
+    </button>
+  )
 }

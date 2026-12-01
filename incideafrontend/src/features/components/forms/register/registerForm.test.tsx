@@ -29,7 +29,10 @@ describe('RegisterForm', () => {
     const user = userEvent.setup()
     await user.type(screen.getByLabelText('Correo electrónico'), email)
     await user.type(screen.getByLabelText('Contraseña'), 'password123')
-    await user.type(screen.getByLabelText('Confirmar contraseña'), 'password123')
+    await user.type(
+      screen.getByLabelText('Confirmar contraseña'),
+      'password123',
+    )
     await user.click(screen.getByRole('button', { name: 'Crear cuenta' }))
   }
 
@@ -53,7 +56,9 @@ describe('RegisterForm', () => {
         email: 'user@example.com',
         password: 'password123',
         options: expect.objectContaining({
-          emailRedirectTo: expect.stringContaining('/auth/callback?redirect=%2Fdashboard'),
+          emailRedirectTo: expect.stringContaining(
+            '/auth/callback?redirect=%2Fdashboard',
+          ),
         }),
       }),
     )
