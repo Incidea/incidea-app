@@ -15,7 +15,7 @@ SaaS para empresas de mantenimiento: gestión de incidencias, equipos técnicos 
 - [X] CI en GitHub Actions
 - [X] `AGENTS.md`
 - [X] Migraciones y modelo de datos
-- [ ] Endpoints, autenticación y CORS
+- [X] Endpoints, autenticación y CORS
 
 ## Definición de hecho (todas las tareas)
 
@@ -77,20 +77,31 @@ SaaS para empresas de mantenimiento: gestión de incidencias, equipos técnicos 
 - [X] `CHECK` sobre los valores permitidos del rol
 
 **Backend**
-- [ ] Spring Security como *resource server*: validar el JWT de Supabase (revisar la documentación actual sobre cómo firma los tokens)
-- [ ] Enlazar el `sub` del token con `users.id`
-- [ ] Endpoint `GET /me` (usuario, rol y organización)
-- [ ] CORS configurado por variable de entorno (`localhost` en local, la URL de Vercel en producción)
-- [ ] Seed manual: primer administrador de plataforma y primera organización
+- [X] Spring Security como *resource server*: validar el JWT de Supabase (revisar la documentación actual sobre cómo firma los tokens)
+- [X] Enlazar el `sub` del token con `users.id`
+- [X] Endpoint `GET /me` (usuario, rol y organización; devuelve 404 si el usuario no existe en BD)
+- [X] CORS configurado por variable de entorno (`localhost` en local, la URL de Vercel en producción)
+- [X] Seed manual: primer administrador de plataforma y primera organización
+- [X] Endpoint `POST /auth/onboarding` (crear primera organización y asignarse como ORGANIZATION_ADMIN; límite 1 organización por usuario)
 
 **Frontend**
-- [ ] Login con email/contraseña y Google (`supabase-js`)
-- [ ] Rutas protegidas y envío del JWT al backend
-- [ ] Pantalla que muestra nombre y rol del usuario
+- [X] Login con email/contraseña y Google (`supabase-js`)
+- [X] Registro de cuenta en Supabase (email/contraseña) con `supabase.auth.signUp`, accesible desde el login (p. ej. `/auth/register`) y respetando el parámetro `redirect`
+- [X] Gestión del flujo post-registro: sesión inmediata → continuar al flujo de `verifySession`; confirmación de correo requerida → mostrar estado "revisa tu correo" (según configuración de Supabase)
+- [X] Dejar claro el acceso con Google como alta implícita cuando no exista cuenta (copy/enlace coherente entre login y registro)
+- [X] Rutas protegidas y envío del JWT al backend
+- [X] Pantalla que muestra nombre y rol del usuario
+- [X] Pantalla de onboarding (crear primera organización y asignarse como ORGANIZATION_ADMIN)
+
+> Nota: Supabase Auth gestiona credenciales/sesión; el endpoint de onboarding sigue creando el usuario y la organización en la base de datos de la aplicación.
 
 **Tests**
-- [ ] Token válido, caducado, ausente y de usuario inexistente
-- [ ] Un usuario sin organización (salvo administrador de plataforma) no puede existir
+- [X] Token válido, caducado, ausente y de usuario inexistente
+- [X] Un usuario sin organización (salvo administrador de plataforma) no puede existir
+- [X] Flujo de registro en Supabase: alta correcta, email ya registrado y manejo del caso con/sin confirmación de correo
+- [X] Tras registrarse (y autenticar), un usuario sin perfil en BD llega a onboarding (`/me` 404 / `needs-onboarding`)
+- [X] Flujo de onboarding: usuario nuevo crea su primera organización y se le asigna rol ORGANIZATION_ADMIN
+- [X] Límite de 1 organización por usuario
 
 **Despliegue (al cerrar el sprint)**
 - [ ] Probar antes la conexión de Render a la base de datos de Supabase (revisar en la documentación actual qué conexión usar desde un servicio externo, por si hace falta el *pooler*)
@@ -99,7 +110,7 @@ SaaS para empresas de mantenimiento: gestión de incidencias, equipos técnicos 
 - [ ] URLs de redirección de Google y Supabase configuradas
 - [ ] `health check path` configurado en Render
 
-**Hecho cuando:** entras con Google en la URL desplegada y ves tu nombre y tu rol.
+**Hecho cuando:** un usuario nuevo puede registrarse en Supabase (o entrar con Google), completar el onboarding creando su primera organización si es su primera vez, y ver su nombre y rol en la URL desplegada.
 
 **Post sugerido:** login de punta a punta, desplegado.
 

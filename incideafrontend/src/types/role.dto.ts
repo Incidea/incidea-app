@@ -1,0 +1,7 @@
+export enum Role {
+  CLIENT,
+  MANAGER,
+  TECHNICIAN,
+  ORGANIZATION_ADMIN,
+  PLATFORM_ADMIN,
+}
