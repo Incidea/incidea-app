@@ -121,10 +121,10 @@ SaaS para empresas de mantenimiento: gestión de incidencias, equipos técnicos 
 **Objetivo:** que una organización pueda dar de alta a sus clientes y a sus usuarios.
 
 **Base de datos**
-- [ ] `clients` (organization_id, name)
+- [x] `clients` (organization_id, name)
 - [X] `sites` (client_id, name, address)
 - [X] `user_sites` (PK compuesta `user_id` + `site_id`)
-- [ ] `invitations` (organization_id, email, role, código guardado como *hash*, caducidad, fecha de uso, quién la creó)
+- [X] `invitations` (organization_id, email, role, código guardado como *hash*, caducidad, fecha de uso, quién la creó)
 
 **Backend**
 - [ ] CRUD de clientes y sedes (administrador de organización y gestor)
