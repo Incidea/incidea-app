@@ -65,14 +65,15 @@
 
 ## Administrador de organización {#administrador-de-organización}
 
+- Crea la organización durante el alta/onboarding (el usuario que crea la organización queda como administrador de organización)
 - Gestión de clientes y sus sedes
 - Invitaciones: cada invitación lleva un rol asignado. Un usuario tiene un único rol
 - Gestión de técnicos / gestores / clientes
 
 ## Administrador de plataforma {#administrador-de-plataforma}
 
-- Crear la organización y su primer administrador
-- Gestiona las organizaciones que usan la aplicación
+- No realiza operaciones normales del producto
+- Cuenta interna de respaldo para fallos críticos o cuando se necesite acceso interno a la aplicación
 
 3. # Estados {#estados}
 
